@@ -116,29 +116,31 @@ label.f input[type=checkbox]{width:20px;height:20px;flex:0 0 auto}
 /* cards */
 .card{width:var(--cardw);height:var(--cardh);border-radius:9px;background:linear-gradient(180deg,#ffffff 0%,#f3f3f0 100%);color:var(--ink);border:1px solid #c6c6c6;box-shadow:0 4px 10px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,255,255,.7),inset 0 -6px 10px rgba(0,0,0,.05);position:relative;flex:0 0 auto;user-select:none;-webkit-user-select:none;overflow:hidden;font-weight:900;-webkit-font-smoothing:antialiased}
 .card .idx{position:absolute;top:3px;left:5px;font-size:calc(var(--cardh)*.21);line-height:1;text-align:center}
-.card .idx .su{display:block;font-size:calc(var(--cardh)*.18);margin-top:1px}
-.card .big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--cardh)*.5)}
+.card .idx .su{display:block;margin-top:1px;line-height:0}
+.card .idx .su svg{display:block;margin:0 auto;width:calc(var(--cardh)*.17);height:calc(var(--cardh)*.17)}
+.card .big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.card .big svg{width:calc(var(--cardh)*.54);height:calc(var(--cardh)*.54)}
 .card .idx2{position:absolute;bottom:3px;right:5px;font-size:calc(var(--cardh)*.15);transform:rotate(180deg);line-height:1;text-align:center}
-.card .idx .su,.card .big,.card .idx2{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",sans-serif}
+.card .idx2 svg{display:block;margin:1px auto 0;width:calc(var(--cardh)*.13);height:calc(var(--cardh)*.13)}
 .card.red{color:#d21f3c}
 .card.back{background:repeating-linear-gradient(45deg,rgba(245,197,66,.16) 0 2px,transparent 2px 10px),repeating-linear-gradient(-45deg,rgba(245,197,66,.16) 0 2px,transparent 2px 10px),linear-gradient(160deg,#0d5c33,#073d20);border:2px solid #e9e4d8;box-shadow:0 4px 10px rgba(0,0,0,.38),inset 0 0 0 3px rgba(233,228,216,.9),inset 0 0 0 5px rgba(245,197,66,.35)}
 .card.queen{box-shadow:0 0 0 2.5px var(--gold),0 4px 10px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,255,255,.7),inset 0 -6px 10px rgba(0,0,0,.05)}
 .card.trickcard{width:var(--trickw);height:var(--trickh)}
-.card.trickcard .idx{font-size:calc(var(--trickh)*.2)}.card.trickcard .idx .su{font-size:calc(var(--trickh)*.17)}.card.trickcard .big{font-size:calc(var(--trickh)*.48)}.card.trickcard .idx2{font-size:calc(var(--trickh)*.13)}
+.card.trickcard .idx{font-size:calc(var(--trickh)*.2)}.card.trickcard .idx .su svg{width:calc(var(--trickh)*.16);height:calc(var(--trickh)*.16)}.card.trickcard .big svg{width:calc(var(--trickh)*.52);height:calc(var(--trickh)*.52)}.card.trickcard .idx2{font-size:calc(var(--trickh)*.13)}.card.trickcard .idx2 svg{width:calc(var(--trickh)*.12);height:calc(var(--trickh)*.12)}
 .card.mini{width:27px;height:38px;border-radius:5px}
-.card.mini .idx{font-size:10.5px;top:2px;left:3px}.card.mini .idx .su{font-size:9px}.card.mini .big{display:none}.card.mini .idx2{display:none}
+.card.mini .idx{font-size:10.5px;top:2px;left:3px}.card.mini .idx .su svg{width:9px;height:9px}.card.mini .big{display:none}.card.mini .idx2{display:none}
 .card.winner{box-shadow:0 0 0 3px var(--gold),0 0 16px 3px rgba(245,197,66,.8)}
 /* card motion: fly-in from the player's side, collect toward the winner */
 @keyframes flyMe{from{transform:translateY(44px) scale(.9);opacity:.4}to{transform:translateY(0) scale(1);opacity:1}}
 @keyframes flyPartner{from{transform:translateY(-44px) scale(.9);opacity:.4}to{transform:translateY(0) scale(1);opacity:1}}
 @keyframes flyLeft{from{transform:translateX(-56px) scale(.9);opacity:.4}to{transform:translateX(0) scale(1);opacity:1}}
 @keyframes flyRight{from{transform:translateX(56px) scale(.9);opacity:.4}to{transform:translateX(0) scale(1);opacity:1}}
-.card.fly-me{animation:flyMe .28s ease-out}
-.card.fly-partner{animation:flyPartner .28s ease-out}
-.card.fly-left{animation:flyLeft .28s ease-out}
-.card.fly-right{animation:flyRight .28s ease-out}
+.card.fly-me{animation:flyMe .2s ease-out}
+.card.fly-partner{animation:flyPartner .2s ease-out}
+.card.fly-left{animation:flyLeft .2s ease-out}
+.card.fly-right{animation:flyRight .2s ease-out}
 @keyframes collectCard{to{transform:translate(var(--tx,0px),var(--ty,0px)) scale(.55);opacity:0}}
-.card.collect{animation:collectCard .55s ease-in forwards}
+.card.collect{animation:collectCard .4s ease-in forwards}
 /* hand — flush to bottom edge, NO backdrop */
 .hand-zone{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 8px);bottom:2px;z-index:30;background:none;border:none;box-shadow:none;padding:6px 10px 4px}
 .hand{display:flex;direction:ltr;align-items:flex-end;min-height:calc(var(--cardh) + 14px);padding-top:12px}
@@ -158,6 +160,10 @@ label.f input[type=checkbox]{width:20px;height:20px;flex:0 0 auto}
 /* passing pill — under the right opponent, passing phase only */
 .pass-pill{position:absolute;right:8px;bottom:136px;z-index:7;background:rgba(0,0,0,.55);border:1.5px solid var(--gold);color:#fff;border-radius:999px;padding:6px 13px;font-size:14px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .pass-pill b{color:var(--gold)}
+/* pass confirm — appears only when exactly 4 cards are selected */
+.pass-confirm{position:absolute;right:8px;bottom:180px;z-index:9;background:linear-gradient(180deg,#ffd95e,#f5c542);color:#231a00;border:1.5px solid #a97e12;border-radius:999px;padding:11px 22px;font-size:16px;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,.45);cursor:pointer;animation:passPulse 1s ease-in-out infinite}
+.pass-confirm:disabled{opacity:.6;animation:none}
+@keyframes passPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 /* snap */
 #snapBtn{position:absolute;left:10px;bottom:10px;z-index:38;width:48px;height:48px;border-radius:50%;font-size:22px;padding:0;background:rgba(0,0,0,.4);border:1.5px solid rgba(245,197,66,.6)}
 #snapBtn.armed{background:var(--gold);box-shadow:0 0 16px 3px rgba(245,197,66,.8)}
@@ -190,6 +196,7 @@ table.score th,table.score td{border-bottom:1px solid var(--line);padding:6px 4p
   .seat .bubble{font-size:22px}
   .snap-power{bottom:182px;left:6px}
   .pass-pill{bottom:128px;right:6px;font-size:13px}
+  .pass-confirm{bottom:172px;right:6px}
   .lasttrick{right:58px;top:6px}
   #emojiBtn{top:6px;right:6px}
   .chip{font-size:12px;padding:4px 8px}
@@ -215,6 +222,7 @@ table.score th,table.score td{border-bottom:1px solid var(--line);padding:6px 4p
   #emojiBtn{top:6px;right:8px;width:42px;height:42px}
   .emoji-tray{top:56px;right:8px}
   .pass-pill{bottom:calc(var(--cardh) + 44px);right:8px;font-size:13px}
+  .pass-confirm{bottom:calc(var(--cardh) + 92px);right:8px}
   #snapBtn{bottom:8px;left:8px;width:46px;height:46px}
   #chatBtn{bottom:8px;right:8px;width:46px;height:46px}
   .snap-power{bottom:62px;left:8px}
@@ -350,6 +358,7 @@ table.score th,table.score td{border-bottom:1px solid var(--line);padding:6px 4p
     <button id="emojiBtn" title="إيموجي">😀</button>
     <div class="emoji-tray hidden" id="emojiTray"></div>
     <div class="pass-pill hidden" id="passPill">بدّل 4 كروت — <b id="passCount">اخترت 0 من 4</b></div>
+    <button id="btnConfirmPass" class="pass-confirm hidden">تأكيد التبديل ✓</button>
     <button id="snapBtn" title="طرقعة">💥</button>
     <button id="chatBtn" title="الشات">💬<span class="unread hidden" id="chatUnread">0</span></button>
     <div class="snap-power hidden" id="snapPower"><div class="track"><div class="fill" id="snapFill"></div></div><span id="snapTxt"></span></div>
@@ -437,7 +446,13 @@ const AVATARS = ['🦊','🐼','🦁','🐯','🐸','🦉','🦄','🐙','👨',
 const LEVEL_NAMES = ['مبتدئ','هاوٍ','متقدم','محترف','خبير','أسطورة'];
 const LEVEL_XP = [0,100,250,450,700,1000];
 const EMOJIS = ['😄','😂','😮','😎','🔥','👏','💪','😉','🎉','😅','🙏','💥','❤️','👍','😴','🤔'];
-const SUIT_SYM = {S:'♠',H:'♥',D:'♦',C:'♣'};
+/* suit symbols as inline SVG so ♠ (sharp point, tall) and ♣ (three round lobes, wide) are unmistakable at any size */
+const SUIT_SVG = {
+  S:'<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 4C44 16 30 28 22 40 16 49 14 55 14 61c0 11 8 18 18 18 8 0 14-4 18-10 0 8-2 16-6 25h12c-4-9-6-17-6-25 4 6 10 10 18 10 10 0 18-7 18-18 0-6-2-12-8-21C70 28 56 16 50 4z"/></svg>',
+  H:'<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 90C24 66 10 49 10 30 10 17 19 8 31 8c8 0 16 5 19 13 3-8 11-13 19-13 12 0 21 9 21 22 0 19-14 36-40 60z"/></svg>',
+  D:'<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 4 84 50 50 96 16 50z"/></svg>',
+  C:'<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><circle cx="50" cy="27" r="19"/><circle cx="28" cy="56" r="19"/><circle cx="72" cy="56" r="19"/><path d="M45 58h10l5 36H40z"/></svg>'
+};
 const RANK_TXT = {11:'J',12:'Q',13:'K',14:'A'};
 
 let token = localStorage.getItem('heart_token') || '';
@@ -446,7 +461,6 @@ let roomCode = '';
 let st = null;               // latest server state
 let lastVersion = -1;
 let selPass = new Set();
-let passTimer = null;
 let snapArmed = false;
 let suppressClick = false;
 let sortMode = localStorage.getItem('heart_sort') || 'bigRight';
@@ -554,7 +568,7 @@ function cardEl(code, cls){
   const d = document.createElement('div');
   d.className = 'card ' + (cls||'') + (isRed(code)?' red':'') + (code==='S12'?' queen':'');
   d.dataset.card = code;
-  d.innerHTML = '<div class="idx">'+rankTxt(p.r)+'<span class="su">'+SUIT_SYM[p.s]+'</span></div><div class="big">'+SUIT_SYM[p.s]+'</div><div class="idx2">'+rankTxt(p.r)+'<br>'+SUIT_SYM[p.s]+'</div>';
+  d.innerHTML = '<div class="idx">'+rankTxt(p.r)+'<span class="su">'+SUIT_SVG[p.s]+'</span></div><div class="big">'+SUIT_SVG[p.s]+'</div><div class="idx2">'+rankTxt(p.r)+'<br>'+SUIT_SVG[p.s]+'</div>';
   return d;
 }
 function toast(msg, ms){
@@ -647,7 +661,7 @@ function copyText(txt, msg){
 function startPolling(){
   stopPolling();
   pollOnce();
-  pollInt = setInterval(pollOnce, 1000);
+  pollInt = setInterval(pollOnce, 500);
 }
 function stopPolling(){ if(pollInt){ clearInterval(pollInt); pollInt=null; } }
 async function pollOnce(){
@@ -752,7 +766,7 @@ function renderMatch(){
         }
       }
       clearTimeout(_collectTimer);
-      _collectTimer = setTimeout(()=>{ if(st && st.phase!=='lobby') renderMatch(); }, 600);
+      _collectTimer = setTimeout(()=>{ if(st && st.phase!=='lobby') renderMatch(); }, 450);
     }
     // sounds: card throw on a new card, snap crack on a new snap
     const tl = st.play.trick.length;
@@ -795,8 +809,25 @@ function renderMatch(){
   if(st.phase==='matchEnd') showEnd(); else $('endModal').classList.add('hidden');
   renderBubbles();
 }
+/* suit-group order for the hand: colors must strictly alternate (red, black, red, black…).
+   Computed from the suits actually present, so when a suit runs out the remaining groups
+   re-order and still alternate (e.g. clubs gone -> heart, spade, diamonds). */
+function suitOrder(hand){
+  const present = new Set(hand.map(c=>c[0]));
+  const reds = ['H','D'].filter(s=>present.has(s));
+  const blacks = ['C','S'].filter(s=>present.has(s));
+  const first = reds.length >= blacks.length ? reds : blacks;
+  const second = first === reds ? blacks : reds;
+  const order = [];
+  for(let i=0;i<Math.max(first.length, second.length);i++){
+    if(first[i]) order.push(first[i]);
+    if(second[i]) order.push(second[i]);
+  }
+  return order;
+}
 function sortedHand(hand){
-  const so = {S:0,H:1,D:2,C:3};
+  const so = {};
+  suitOrder(hand).forEach((s,i)=>{ so[s]=i; });
   return hand.slice().sort((a,b)=>{
     const x=parseCard(a), y=parseCard(b);
     if(so[x.s]!==so[y.s]) return so[x.s]-so[y.s];
@@ -818,6 +849,8 @@ function renderHand(){
     box.appendChild(c);
   });
   if(st.phase==='passing') $('passCount').textContent = 'اخترت '+selPass.size+' من 4';
+  // confirm button: only when exactly 4 selected and not yet submitted — player may still change his picks
+  $('btnConfirmPass').classList.toggle('hidden', !(st.phase==='passing' && selPass.size===4 && !st.me.passSubmitted));
 }
 function onCardTap(code, el){
   if(suppressClick) return;
@@ -827,8 +860,6 @@ function onCardTap(code, el){
     if(selPass.has(code)) selPass.delete(code);
     else{ if(selPass.size>=4){ el.classList.add('shake'); setTimeout(()=>el.classList.remove('shake'),550); return; } selPass.add(code); }
     renderHand();
-    clearTimeout(passTimer);
-    if(selPass.size===4){ passTimer = setTimeout(submitPass, 550); }
     return;
   }
   if(st.phase==='playing'){
@@ -839,8 +870,10 @@ function onCardTap(code, el){
 }
 async function submitPass(){
   if(selPass.size!==4 || !st || st.me.passSubmitted) return;
-  try{ await api('/api/pass', {token, code: roomCode, cards: Array.from(selPass)}); selPass.clear(); pollOnce(); }
+  const btn = $('btnConfirmPass'); btn.disabled = true;
+  try{ await api('/api/pass', {token, code: roomCode, cards: Array.from(selPass)}); selPass.clear(); btn.classList.add('hidden'); pollOnce(); }
   catch(e){ toast(e.message); }
+  btn.disabled = false;
 }
 async function playCard(code, snap, el){
   try{
@@ -1145,6 +1178,7 @@ $('btnCloseText').onclick = ()=> $('textModal').classList.add('hidden');
 $('lnkTerms').onclick = e=>{ e.preventDefault(); showText('terms'); };
 $('lnkPrivacy').onclick = e=>{ e.preventDefault(); showText('privacy'); };
 $('btnClosePlayer').onclick = ()=>$('playerModal').classList.add('hidden');
+$('btnConfirmPass').onclick = submitPass;
 $('snapBtn').onclick = ()=>{
   if(!st || !st.me || st.me.snapUsed) return;
   snapArmed = !snapArmed;
