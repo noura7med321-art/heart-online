@@ -169,7 +169,7 @@ function startRound(room, starter) {
   m.snaps = []; m.queenHint = {}; // partnerSeat -> queenWithSeat
   m.phase = 'passing';
   m.turnDeadline = room.timer ? Date.now() + room.timer * 1000 : 0;
-  m.botAt = Date.now() + 900;
+  m.botAt = Date.now() + 450;
   m.roundEndAt = 0;
 }
 function applyPasses(room) {
@@ -183,7 +183,7 @@ function applyPasses(room) {
   m.phase = 'playing';
   m.current = m.trickLeader;
   m.turnDeadline = room.timer ? Date.now() + room.timer * 1000 : 0;
-  m.botAt = Date.now() + 800;
+  m.botAt = Date.now() + 400;
 }
 function doPlay(room, seat, card, snap) {
   const m = room.match;
@@ -208,7 +208,7 @@ function doPlay(room, seat, card, snap) {
   if (m.trick.length < 4) {
     m.current = (seat + 1) % 4;
     m.turnDeadline = room.timer ? Date.now() + room.timer * 1000 : 0;
-    m.botAt = Date.now() + 750;
+    m.botAt = Date.now() + 350;
   } else {
     resolveTrick(room);
   }
@@ -228,7 +228,7 @@ function resolveTrick(room) {
   if (crypto.randomInt(4) === 0) { const bs = room.seats.findIndex(s => s.bot || s.botControlled); if (bs >= 0) room.emojis[bs] = { e: BOT_EMOJIS[crypto.randomInt(BOT_EMOJIS.length)], at: Date.now() }; }
   const roundOver = (m.heartsTaken >= 13 && m.queenTaken) || m.hands.every(h => h.length === 0);
   if (roundOver) { endRound(room); return; }
-  m.trickHoldUntil = Date.now() + 1200;
+  m.trickHoldUntil = Date.now() + 700;
   m.nextLeader = win.seat;
   m.current = -1;
 }
@@ -244,7 +244,7 @@ function endRound(room) {
   m.trick = [];
   const matchOver = m.round >= 7 && m.cum[0] !== m.cum[1];
   if (matchOver) { settleMatch(room); m.phase = 'matchEnd'; }
-  else { m.phase = 'roundEnd'; m.roundEndAt = Date.now() + 4000; m.nextStarter = m.queenTaker >= 0 ? m.queenTaker : m.trickLeader; }
+  else { m.phase = 'roundEnd'; m.roundEndAt = Date.now() + 3000; m.nextStarter = m.queenTaker >= 0 ? m.queenTaker : m.trickLeader; }
 }
 function settleMatch(room) {
   const m = room.match;
@@ -282,7 +282,7 @@ function roomTick(room) {
         const seat = room.seats[s];
         if ((seat.bot || seat.botControlled) && !m.passCards[s]) { m.passCards[s] = botPass(m.hands[s]); changed = true; }
       }
-      if (changed) { bump(room); m.botAt = now + 600; }
+      if (changed) { bump(room); m.botAt = now + 300; }
     }
     if (room.timer && m.turnDeadline && now > m.turnDeadline) {
       for (let s = 0; s < 4; s++) if (!m.passCards[s]) m.passCards[s] = botPass(m.hands[s]);
@@ -291,7 +291,7 @@ function roomTick(room) {
   } else if (m.phase === 'playing') {
     if (m.trickHoldUntil && now >= m.trickHoldUntil) {
       m.trick = []; m.trickIndex++; m.trickLeader = m.nextLeader; m.current = m.nextLeader; m.trickHoldUntil = 0;
-      m.turnDeadline = room.timer ? now + room.timer * 1000 : 0; m.botAt = now + 750; bump(room); return;
+      m.turnDeadline = room.timer ? now + room.timer * 1000 : 0; m.botAt = now + 350; bump(room); return;
     }
     if (m.current < 0) return;
     const seat = room.seats[m.current];
@@ -305,13 +305,13 @@ function roomTick(room) {
     } else if (!isBot && room.timer && m.turnDeadline && now > m.turnDeadline) {
       const c = lowestLegal(m.hands[m.current], m.trick, m.trickIndex === 0 && m.trick.length === 0);
       doPlay(room, m.current, c, false);
-      m.botAt = now + 800;
+      m.botAt = now + 400;
     }
   } else if (m.phase === 'roundEnd') {
     if (now >= m.roundEndAt) { m.round++; startRound(room, m.nextStarter); bump(room); }
   }
 }
-setInterval(() => { for (const room of rooms.values()) { try { roomTick(room); } catch (e) { console.error('tick', e); } } }, 400);
+setInterval(() => { for (const room of rooms.values()) { try { roomTick(room); } catch (e) { console.error('tick', e); } } }, 200);
 // sweep stale empty rooms hourly-ish (30 min idle, lobby only)
 setInterval(() => { const now = Date.now(); for (const [code, room] of rooms) { if (room.phase === 'lobby' && now - room.updatedAt > 30 * 60 * 1000) rooms.delete(code); } }, 60000);
 
